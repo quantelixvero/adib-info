@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>360° 3D Jersey Viewer — Jersey Craft</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Roboto+Slab:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #d4d5d7 0%, #b4b6ba 65%, #9d9fa3 100%);
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #0f172a;
+    }
+    #canvas-wrap { width: 100%; height: 100%; position: relative; }
+    .hud-top {
+      position: absolute; top: 18px; left: 20px; right: 20px; z-index: 10;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .hud-left { display: flex; flex-direction: column; gap: 4px; }
+    .hud-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 14px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em;
+      color: #f8fafc;
+    }
+    .hud-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #c94b2b; box-shadow: 0 0 10px #c94b2b;
+    }
+    .hud-sub {
+      padding-left: 14px; font-size: 12px; color: #334155; font-weight: 500;
+    }
+    .back-pill {
+      pointer-events: auto;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(15, 23, 42, 0.88); color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 16px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .back-pill:hover { background: #c94b2b; border-color: #c94b2b; }
+    .controls-bar {
+      position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+      z-index: 10; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 10px; border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      width: max-content; max-width: calc(100vw - 24px);
+    }
+    .btn {
+      appearance: none; border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.85); color: #e2e8f0;
+      padding: 7px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 500;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .btn:hover { background: rgba(201, 75, 43, 0.28); border-color: rgba(225, 107, 69, 0.7); color: #fff; }
+    .btn.active { background: #c94b2b; border-color: #e16b45; color: #f8fafc; font-weight: 600; }
+    #loading {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: #c8c9cb; z-index: 20; font-size: 14px; color: #1e293b; letter-spacing: 0.05em;
+      font-weight: 600; transition: opacity 0.35s ease;
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap">
+    <div id="loading">LOADING 3D JERSEY MODEL…</div>
+    <div class="hud-top">
+      <div class="hud-left">
+        <div class="hud-badge"><span class="hud-dot"></span> JERSEY CRAFT · DEEP NAVY-TEAL 360° 3D MODEL</div>
+        <div class="hud-sub">Drag in any direction (front, back, top, sides) · Scroll to zoom</div>
+      </div>
+      <a class="back-pill" href="index.html">← Back to Jersey Craft</a>
+    </div>
+    <div class="controls-bar">
+      <button class="btn active" id="btn-front">Front</button>
+      <button class="btn" id="btn-back">Back</button>
+      <button class="btn" id="btn-side">Side</button>
+      <button class="btn" id="btn-top">Top / Collar</button>
+      <button class="btn" id="btn-spin">Auto Spin: OFF</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const wrap = document.getElementById('canvas-wrap');
+    const loadingEl = document.getElementById('loading');
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    wrap.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 50);
+    camera.position.set(0, 0.12, 4.7);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 1.6;
+    controls.maxDistance = 8.0;
+    controls.minPolarAngle = 0.05;
+    controls.maxPolarAngle = Math.PI - 0.05;
+    controls.target.set(0, 0.04, 0);
+    controls.autoRotate = false;
+    controls.autoRotateSpeed = 1.2;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.05));
+    const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.8);
+    keyLight.position.set(2.5, 4.2, 4.5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xe0f2fe, 1.1);
+    fillLight.position.set(-3.8, 2.0, 3.0);
+    scene.add(fillLight);
+
+    const backLight = new THREE.DirectionalLight(0xffffff, 1.35);
+    backLight.position.set(0, 3.0, -4.5);
+    scene.add(backLight);
+
+    const topLight = new THREE.DirectionalLight(0xffffff, 0.9);
+    topLight.position.set(0, 5.0, 0.5);
+    scene.add(topLight);
+
+    const shadowFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(6, 6),
+      new THREE.ShadowMaterial({ opacity: 0.16 })
+    );
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.position.y = -1.25;
+    shadowFloor.receiveShadow = true;
+    scene.add(shadowFloor);
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function createFabricBumpMap() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#808080';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let y = 0; y < 256; y += 2) {
+        for (let x = 0; x < 256; x += 2) {
+          const v = ((x + y) % 4 === 0) ? 142 : 114;
+          ctx.fillStyle = `rgb(${v},${v},${v})`;
+          ctx.fillRect(x, y, 2, 2);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(30, 30);
+      return tex;
+    }
+
+    function createTorsoTexture(bodyImg, crestImg) {
+      const W = 2048, H = 1024;
+      const c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      const ctx = c.getContext('2d');
+
+      const pat = ctx.createPattern(bodyImg, 'repeat');
+      ctx.save();
+      ctx.scale(0.45, 0.45);
+      ctx.fillStyle = pat;
+      ctx.fillRect(0, 0, W / 0.45, H / 0.45);
+      ctx.restore();
+
+      const SKY = '#8CCAE8';
+      const DARK = '#011222';
+      const WHITE = '#E6EEF2';
+
+      function drawSideAndBottomPanels(offsetX) {
+        const pw = 1024;
+        ctx.fillStyle = SKY;
+        ctx.beginPath();
+        ctx.moveTo(offsetX + 0, 100);
+        ctx.lineTo(offsetX + 66, 230);
+        ctx.lineTo(offsetX + 92, 480);
+        ctx.lineTo(offsetX + 52, 760);
+        ctx.lineTo(offsetX + 86, 1024);
+        ctx.lineTo(offsetX + 0, 1024);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(offsetX + pw, 100);
+        ctx.lineTo(offsetX + pw - 66, 230);
+        ctx.lineTo(offsetX + pw - 92, 480);
+        ctx.lineTo(offsetX + pw - 52, 760);
+        ctx.lineTo(offsetX + pw - 86, 1024);
+        ctx.lineTo(offsetX + pw, 1024);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(offsetX + 125, 0);
+        ctx.lineTo(offsetX + 178, 0);
+        ctx.lineTo(offsetX + 66, 232);
+        ctx.lineTo(offsetX + 0, 205);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(offsetX + pw - 125, 0);
+        ctx.lineTo(offsetX + pw - 178, 0);
+        ctx.lineTo(offsetX + pw - 66, 232);
+        ctx.lineTo(offsetX + pw, 205);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = SKY;
+        ctx.beginPath();
+        ctx.moveTo(offsetX + 70, 1024);
+        ctx.lineTo(offsetX + 195, 730);
+        ctx.lineTo(offsetX + 260, 1024);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = DARK;
+        ctx.beginPath();
+        ctx.moveTo(offsetX + 125, 1024);
+        ctx.lineTo(offsetX + 198, 785);
+        ctx.lineTo(offsetX + 235, 1024);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = SKY;
+        ctx.beginPath();
+        ctx.moveTo(offsetX + 245, 1024);
+        ctx.lineTo(offsetX + 290, 770);
+        ctx.lineTo(offsetX + 335, 1024);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = DARK;
+        ctx.beginPath();
+        ctx.moveTo(offsetX + 265, 1024);
+        ctx.lineTo(offsetX + 292, 830);
+        ctx.lineTo(offsetX + 312, 1024);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = SKY;
+        ctx.beginPath();
+        ctx.moveTo(offsetX + pw - 70, 1024);
+        ctx.lineTo(offsetX + pw - 195, 730);
+        ctx.lineTo(offsetX + pw - 260, 1024);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = DARK;
+        ctx.beginPath();
+        ctx.moveTo(offsetX + pw - 125, 1024);
+        ctx.lineTo(offsetX + pw - 198, 785);
+        ctx.lineTo(offsetX + pw - 235, 1024);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = SKY;
+        ctx.beginPath();
+        ctx.moveTo(offsetX + pw - 245, 1024);
+        ctx.lineTo(offsetX + pw - 290, 770);
+        ctx.lineTo(offsetX + pw - 335, 1024);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = DARK;
+        ctx.beginPath();
+        ctx.moveTo(offsetX + pw - 265, 1024);
+        ctx.lineTo(offsetX + pw - 292, 830);
+        ctx.lineTo(offsetX + pw - 312, 1024);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      drawSideAndBottomPanels(0);
+      drawSideAndBottomPanels(1024);
+
+      ctx.fillStyle = '#031c2e';
+      ctx.fillRect(486, 0, 52, 235);
+      ctx.strokeStyle = 'rgba(140,202,232,0.22)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(486, 0, 52, 235);
+      for (const by of [95, 175]) {
+        ctx.beginPath();
+        ctx.arc(512, by, 10, 0, Math.PI * 2);
+        ctx.fillStyle = '#06263b';
+        ctx.fill();
+        ctx.strokeStyle = '#0e4766';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = WHITE;
+      ctx.font = '700 130px "Oswald", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('27', 315, 290);
+
+      const crestH = 148;
+      const crestW = crestH * (crestImg.width / crestImg.height);
+      ctx.drawImage(crestImg, 708 - crestW / 2, 285 - crestH / 2, crestW, crestH);
+
+      ctx.fillStyle = WHITE;
+      ctx.font = '700 76px "Oswald", sans-serif';
+      ctx.fillText('DHAKA COLLEGE', 512, 465);
+
+      ctx.fillStyle = WHITE;
+      ctx.font = '800 84px "Roboto Slab", serif';
+      ctx.fillText('DEMO', 1536, 225);
+
+      ctx.fillStyle = WHITE;
+      ctx.font = '700 320px "Oswald", sans-serif';
+      ctx.fillText('00', 1536, 485);
+
+      ctx.fillStyle = WHITE;
+      ctx.font = '600 50px "Oswald", sans-serif';
+      ctx.fillText('DHAKA COLLEGE', 1536, 775);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    function createSleeveTexture(sleeveImg) {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 1024;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(sleeveImg, 0, 0, 1024, 1024);
+
+      ctx.fillStyle = '#041f31';
+      ctx.fillRect(0, 895, 1024, 129);
+      ctx.fillStyle = '#9fd3ec';
+      ctx.fillRect(0, 938, 1024, 15);
+      ctx.fillRect(0, 974, 1024, 15);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    function createCollarTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#041f31';
+      ctx.fillRect(0, 0, 512, 256);
+      ctx.fillStyle = '#9fd3ec';
+      ctx.fillRect(0, 195, 512, 13);
+      ctx.fillRect(0, 222, 512, 13);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function buildTorsoGeometry() {
+      const segU = 96, segV = 48;
+      const geo = new THREE.BufferGeometry();
+      const positions = [];
+      const uvs = [];
+      const indices = [];
+
+      for (let iv = 0; iv <= segV; iv++) {
+        const v = iv / segV;
+        const vBody = Math.min(v / 0.88, 1.0);
+        const y = -1.04 + vBody * 1.84;
+
+        const waist = 1.0 - 0.11 * Math.sin(Math.PI * Math.pow(Math.max(0, 1 - vBody * 1.1), 1.4));
+        const chest = 1.0 + 0.08 * Math.exp(-Math.pow((vBody - 0.72) / 0.22, 2));
+        const rxBody = 0.65 * waist * (0.94 + 0.12 * vBody);
+        const rzBody = 0.25 * chest * (0.92 + 0.10 * vBody);
+
+        const shoulderT = v > 0.88 ? (v - 0.88) / 0.12 : 0.0;
+        const smoothS = Math.sin(shoulderT * Math.PI * 0.5);
+        const rx = rxBody * (1 - smoothS) + 0.22 * smoothS;
+        const rz = rzBody * (1 - smoothS) + 0.16 * smoothS;
+
+        for (let iu = 0; iu <= segU; iu++) {
+          const u = iu / segU;
+          const theta = (u - 0.25) * Math.PI * 2;
+          const sinT = Math.sin(theta);
+          const cosT = Math.cos(theta);
+
+          const slopeWeight = Math.max(0, (v - 0.68) / 0.20);
+          const slopeDrop = 0.11 * Math.pow(Math.abs(sinT), 1.5) * Math.min(slopeWeight, 1.0);
+          const shoulderSurfaceY = y - slopeDrop;
+          const neckY = 0.92 + (cosT < 0 ? 0.03 : -0.04 * Math.pow(Math.max(0, cosT), 1.4));
+          const yMod = shoulderSurfaceY * (1 - smoothS) + neckY * smoothS;
+
+          const fold = 0.005 * Math.sin(theta * 5 + v * 6) * (1 - v);
+          positions.push((rx + fold) * sinT, yMod, (rz + fold) * cosT);
+          uvs.push(u, v);
+        }
+      }
+
+      for (let iv = 0; iv < segV; iv++) {
+        for (let iu = 0; iu < segU; iu++) {
+          const a = iv * (segU + 1) + iu;
+          const b = a + 1;
+          const c = a + (segU + 1);
+          const d = c + 1;
+          indices.push(a, b, d, a, d, c);
+        }
+      }
+
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    function buildInnerNeckLining() {
+      const group = new THREE.Group();
+      const geo = new THREE.CylinderGeometry(0.23, 0.34, 0.34, 48, 8, true);
+      geo.scale(1.0, 1.0, 0.72);
+      const mat = new THREE.MeshStandardMaterial({ color: 0x8ea0b2, roughness: 0.92, side: THREE.BackSide });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(0, 0.77, -0.01);
+      group.add(mesh);
+
+      const innerCap = new THREE.Mesh(new THREE.CircleGeometry(0.32, 32), new THREE.MeshBasicMaterial({ color: 0x0a1520 }));
+      innerCap.rotation.x = -Math.PI / 2;
+      innerCap.scale.set(1.0, 0.72, 1.0);
+      innerCap.position.set(0, 0.60, -0.01);
+      group.add(innerCap);
+      return group;
+    }
+
+    function buildSleeveGeometry(side = 1) {
+      const segU = 36, segV = 36;
+      const geo = new THREE.BufferGeometry();
+      const positions = [];
+      const uvs = [];
+      const indices = [];
+
+      for (let iv = 0; iv <= segV; iv++) {
+        const t = iv / segV;
+        const v = 1.0 - t;
+        const cx = side * (0.49 + Math.pow(t, 0.88) * 0.48);
+        const cy = 0.72 - Math.pow(t, 1.05) * 1.48;
+        const cz = -0.01 + Math.sin(t * Math.PI) * 0.03;
+
+        const capBlend = t < 0.08 ? Math.sin((t / 0.08) * (Math.PI / 2)) : 1.0;
+        const radius = (0.195 * (1 - t * 0.40)) * capBlend * (t > 0.88 ? 0.97 : 1.0);
+
+        for (let iu = 0; iu <= segU; iu++) {
+          const u = iu / segU;
+          const ang = u * Math.PI * 2;
+          const nx = Math.cos(ang);
+          const nz = Math.sin(ang);
+          const tilt = side * (0.72 * (1 - t) + 0.22 * t);
+          positions.push(
+            cx + radius * nx * Math.cos(tilt),
+            cy + radius * nx * Math.sin(tilt),
+            cz + radius * nz * 0.88
+          );
+          uvs.push(u, v);
+        }
+      }
+
+      for (let iv = 0; iv < segV; iv++) {
+        for (let iu = 0; iu < segU; iu++) {
+          const a = iv * (segU + 1) + iu;
+          const b = a + 1;
+          const c = a + (segU + 1);
+          const d = c + 1;
+          if (side === 1) indices.push(a, d, b, a, c, d);
+          else indices.push(a, b, d, a, d, c);
+        }
+      }
+
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    function buildCollarGeometry() {
+      const segU = 72, segV = 18;
+      const geo = new THREE.BufferGeometry();
+      const positions = [];
+      const uvs = [];
+      const indices = [];
+
+      for (let iv = 0; iv <= segV; iv++) {
+        const v = iv / segV;
+        for (let iu = 0; iu <= segU; iu++) {
+          const u = iu / segU;
+          const theta = 0.14 + u * (Math.PI * 2 - 0.28);
+          const sinT = Math.sin(theta);
+          const cosT = Math.cos(theta);
+          const frontness = Math.pow(Math.max(0, cosT), 1.4);
+
+          let r, y, zScale = 0.72;
+          if (v < 0.30) {
+            const t = v / 0.30;
+            r = 0.22 + 0.015 * t;
+            const baseY = 0.91 + (cosT < 0 ? 0.03 : -0.04 * frontness);
+            const foldY = 1.03 + (cosT < 0 ? 0.03 : -0.03 * frontness);
+            y = baseY * (1 - t) + foldY * t;
+          } else {
+            const t = (v - 0.30) / 0.70;
+            const leafWidth = 0.11 + 0.06 * frontness;
+            r = 0.235 + leafWidth * t;
+            const foldY = 1.03 + (cosT < 0 ? 0.03 : -0.03 * frontness);
+            const tipDrop = 0.13 + 0.10 * frontness;
+            y = foldY - tipDrop * t;
+            zScale = 0.72 + 0.18 * frontness * t;
+          }
+
+          positions.push(r * sinT, y, (r * zScale) * cosT);
+          uvs.push(u, 1.0 - v);
+        }
+      }
+
+      for (let iv = 0; iv < segV; iv++) {
+        for (let iu = 0; iu < segU; iu++) {
+          const a = iv * (segU + 1) + iu;
+          const b = a + 1;
+          const c = a + (segU + 1);
+          const d = c + 1;
+          indices.push(a, b, d, a, d, c);
+        }
+      }
+
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    async function init() {
+      const [bodyImg, sleeveImg, crestImg] = await Promise.all([
+        loadImage('./assets/jerseys/blue/body_art_color.png'),
+        loadImage('./assets/jerseys/blue/sleeve_art_color.png'),
+        loadImage('./assets/jerseys/dhaka_crest.webp')
+      ]);
+
+      const bumpMap = createFabricBumpMap();
+      const jerseyGroup = new THREE.Group();
+
+      const torso = new THREE.Mesh(
+        buildTorsoGeometry(),
+        new THREE.MeshStandardMaterial({
+          map: createTorsoTexture(bodyImg, crestImg),
+          bumpMap, bumpScale: 0.007, roughness: 0.82, metalness: 0.03, side: THREE.DoubleSide
+        })
+      );
+      torso.castShadow = true;
+      jerseyGroup.add(torso, buildInnerNeckLining());
+
+      const sleeveMat = new THREE.MeshStandardMaterial({
+        map: createSleeveTexture(sleeveImg),
+        bumpMap, bumpScale: 0.007, roughness: 0.82, metalness: 0.03, side: THREE.DoubleSide
+      });
+      const leftSleeve = new THREE.Mesh(buildSleeveGeometry(-1), sleeveMat);
+      const rightSleeve = new THREE.Mesh(buildSleeveGeometry(1), sleeveMat);
+      leftSleeve.castShadow = true;
+      rightSleeve.castShadow = true;
+      jerseyGroup.add(leftSleeve, rightSleeve);
+
+      const collar = new THREE.Mesh(
+        buildCollarGeometry(),
+        new THREE.MeshStandardMaterial({
+          map: createCollarTexture(),
+          bumpMap, bumpScale: 0.006, roughness: 0.85, side: THREE.DoubleSide
+        })
+      );
+      collar.castShadow = true;
+      jerseyGroup.add(collar);
+
+      scene.add(jerseyGroup);
+      loadingEl.style.opacity = '0';
+      setTimeout(() => loadingEl.remove(), 350);
+
+      let targetCamPos = null;
+      function moveCameraTo(x, y, z, activeBtnId) {
+        targetCamPos = new THREE.Vector3(x, y, z);
+        controls.autoRotate = false;
+        document.getElementById('btn-spin').classList.remove('active');
+        document.getElementById('btn-spin').textContent = 'Auto Spin: OFF';
+        for (const id of ['btn-front', 'btn-back', 'btn-side', 'btn-top']) {
+          document.getElementById(id).classList.toggle('active', id === activeBtnId);
+        }
+      }
+
+      document.getElementById('btn-front').onclick = () => moveCameraTo(0, 0.12, 4.7, 'btn-front');
+      document.getElementById('btn-back').onclick = () => moveCameraTo(0, 0.12, -4.7, 'btn-back');
+      document.getElementById('btn-side').onclick = () => moveCameraTo(4.7, 0.12, 0.15, 'btn-side');
+      document.getElementById('btn-top').onclick = () => moveCameraTo(0, 3.8, 1.8, 'btn-top');
+      document.getElementById('btn-spin').onclick = (e) => {
+        controls.autoRotate = !controls.autoRotate;
+        e.target.classList.toggle('active', controls.autoRotate);
+        e.target.textContent = controls.autoRotate ? 'Auto Spin: ON' : 'Auto Spin: OFF';
+      };
+
+      const timer = new THREE.Timer();
+      timer.connect(document);
+
+      renderer.setAnimationLoop(() => {
+        timer.update();
+        if (targetCamPos) {
+          camera.position.lerp(targetCamPos, 0.12);
+          if (camera.position.distanceTo(targetCamPos) < 0.03) targetCamPos = null;
+        }
+        controls.update();
+        renderer.render(scene, camera);
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    }
+
+    init().catch(err => {
+      loadingEl.textContent = 'Error loading 3D assets: ' + err.message;
+      console.error(err);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,819 @@
+/* =========================================================
+   DHAKA COLLEGE JERSEY STUDIO — Custom Studio Extensions
+   Extends Mirage Warm-Paper Editorial Design System
+   ========================================================= */
+
+/* Hide bulky vertical scrollbar & add sleek top scroll progress bar */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3.5px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 10050;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Portrait-friendly jersey photography framing */
+.hero-slide img.is-jersey-hero {
+  object-fit: cover;
+  object-position: center 34%;
+  filter: saturate(0.95) contrast(1.03);
+}
+
+.story-media--jersey {
+  aspect-ratio: 4 / 5;
+  max-height: 620px;
+  position: relative;
+  background: #171512;
+}
+.story-media--jersey img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: opacity 0.45s var(--ease), transform 0.8s var(--ease);
+}
+.story-media--jersey .jersey-img-back {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.story-row:hover .story-media--jersey .jersey-img-back,
+.story-media--jersey.is-back .jersey-img-back {
+  opacity: 1;
+}
+
+.jersey-side-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(17, 16, 14, 0.78);
+  backdrop-filter: blur(8px);
+  color: var(--cream);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* Color swatches */
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.swatch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-light);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.swatch-pill:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(23, 21, 18, 0.2);
+}
+
+/* Variant chips on Highlight cards & Detail page */
+.variant-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.variant-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  background: transparent;
+  transition: all 0.2s ease;
+}
+.variant-chip:hover,
+.variant-chip.is-active {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+
+/* Action bar inside highlight card */
+.jersey-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+.btn-outline-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  transition: all 0.22s var(--ease);
+}
+.btn-outline-sm:hover {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+.btn-thank {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--paper-light);
+  transition: all 0.22s var(--ease);
+}
+.btn-thank:hover,
+.btn-thank.is-thanked {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--cream);
+}
+.btn-thank svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s var(--ease);
+}
+.btn-thank.is-thanked svg {
+  transform: scale(1.15);
+}
+
+/* Screening-inspired Dark Stage: Art & Pattern Studio */
+.art-studio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.art-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.art-tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--cream-line);
+  color: var(--cream-muted);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: all 0.22s ease;
+}
+.art-tab:hover {
+  color: var(--cream);
+  border-color: rgba(244, 240, 232, 0.45);
+}
+.art-tab.is-active {
+  background: var(--cream);
+  color: var(--dark);
+  border-color: var(--cream);
+  font-weight: 600;
+}
+.art-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.art-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.art-grid.art-grid--multi {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1120px) {
+  .art-grid.art-grid--multi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.art-card {
+  background: var(--dark-soft);
+  border: 1px solid var(--cream-line);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.art-card-media {
+  position: relative;
+  aspect-ratio: 4 / 4.6;
+  background: #0b0a09;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.art-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.art-card:hover .art-card-media img {
+  transform: scale(1.03);
+}
+.art-card-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--cream-line);
+}
+.art-card-title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  color: var(--cream);
+  margin: 0;
+  font-weight: 400;
+}
+.art-card-meta {
+  font-size: 12px;
+  color: var(--cream-muted);
+  margin-top: 2px;
+}
+.art-card-actions {
+  display: flex;
+  gap: 8px;
+}
+.btn-dark-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--cream-line);
+  color: var(--cream);
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+.btn-dark-pill:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Jersey Detail Page (jersey.html) */
+.detail-hero {
+  padding: calc(var(--header-h) + 34px) 0 56px;
+  background: var(--dark);
+  color: var(--cream);
+}
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+.detail-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.detail-frame {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1b1916;
+  aspect-ratio: 2 / 3;
+  cursor: zoom-in;
+}
+.detail-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.detail-frame-tag {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(17, 16, 14, 0.8);
+  color: var(--cream);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.detail-panel h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 0.98;
+  font-weight: 400;
+  margin: 12px 0 14px;
+}
+.detail-panel h1 em {
+  font-style: italic;
+  color: var(--accent-bright);
+}
+.detail-desc {
+  color: var(--cream-muted);
+  font-size: 15px;
+  max-width: 52ch;
+}
+.detail-variants-box {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--cream-line);
+}
+.detail-variants-label {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream-muted);
+  margin-bottom: 12px;
+  display: block;
+}
+.detail-variant-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.detail-variant-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--cream-line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--cream);
+  text-align: left;
+  transition: all 0.2s ease;
+}
+.detail-variant-btn:hover {
+  border-color: rgba(244, 240, 232, 0.48);
+}
+.detail-variant-btn.is-active {
+  border-color: var(--accent-bright);
+  background: rgba(201, 75, 43, 0.16);
+}
+.detail-variant-thumb {
+  width: 44px;
+  height: 54px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.detail-variant-name {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+.detail-variant-sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--cream-muted);
+}
+
+/* Thank You Wall & Form */
+.thank-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+.thank-form-card {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(22px, 3vw, 34px);
+}
+.thank-notes-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.thank-note-card {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.thank-note-quote {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0;
+}
+.thank-note-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.form-row {
+  margin-bottom: 14px;
+}
+.form-row label {
+  display: block;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+}
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  outline: 2px solid var(--accent);
+  border-color: transparent;
+}
+.btn-primary-sienna {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--cream);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.btn-primary-sienna:hover {
+  background: var(--accent-deep);
+  transform: translateY(-1px);
+}
+
+/* Add Jersey Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10010;
+  background: rgba(17, 16, 14, 0.76);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-panel {
+  width: min(740px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 18px;
+  border: 1px solid var(--line-strong);
+  padding: clamp(22px, 3.5vw, 38px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.modal-head h3 {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  margin: 0;
+}
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+.modal-close:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Toast notification */
+.studio-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10030;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all 0.25s var(--ease);
+}
+.studio-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Archive card portrait fit & proper CSS Grid override (replaces column-count masonry) */
+.archive-grid {
+  display: grid !important;
+  column-count: auto !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 26px);
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.archive-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease), border-color 0.3s ease;
+}
+.archive-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+}
+.archive-card-media--jersey {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #171512;
+}
+.archive-card-media--jersey img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.archive-card-body {
+  padding: 14px 16px;
+}
+.archive-card-tag {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.archive-card-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 400;
+  margin: 4px 0 0;
+  color: var(--ink);
+}
+
+/* Lightbox overlay for high-res inspection */
+.studio-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  background: rgba(14, 13, 11, 0.94);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.studio-lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.studio-lightbox img {
+  max-width: 92vw;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.studio-lightbox-bar {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--cream);
+  font-size: 13px;
+}
+
+/* Archive heading & Closing & Footer polish */
+.archive-head {
+  margin-bottom: 22px;
+}
+.archive-head h1 {
+  font-size: clamp(2.4rem, 5.5vw, 5.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  margin: 0;
+}
+.archive-head h1 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+.closing {
+  padding-block: clamp(56px, 7vw, 100px);
+  border-top: 1px solid var(--line);
+}
+.closing-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.8vw, 4.4rem);
+  line-height: 1.04;
+  font-weight: 400;
+  margin: 18px 0 26px;
+  max-width: 18ch;
+}
+.closing-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.footer-dev-note {
+  margin-top: 12px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: rgba(244, 240, 232, 0.78);
+  max-width: 440px;
+}
+
+@media (max-width: 980px) {
+  .story-row,
+  .story-row:nth-child(even) {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  .story-media.story-media--jersey {
+    aspect-ratio: 3 / 4 !important;
+    max-height: 540px !important;
+    width: 100% !important;
+  }
+  .story-media--jersey img {
+    object-position: center 18% !important;
+  }
+  .story-info {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    min-height: 0 !important;
+    width: 100% !important;
+  }
+  .story-info > div {
+    width: 100%;
+  }
+  .story-title {
+    max-width: none !important;
+    font-size: clamp(2rem, 8.5vw, 3rem) !important;
+    margin-top: 8px !important;
+  }
+  .swatch-pill,
+  .variant-chip {
+    white-space: nowrap;
+  }
+  .jersey-card-actions {
+    width: 100%;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .art-grid,
+  .art-grid.art-grid--multi,
+  .detail-layout,
+  .thank-grid,
+  .thank-notes-list,
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .detail-variant-list {
+    grid-template-columns: 1fr;
+  }
+  .footer-top {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+    padding-bottom: 36px !important;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .jersey-card-actions .btn-primary-sienna,
+  .closing-actions .btn-primary-sienna,
+  .closing-actions .btn-outline-sm {
+    width: 100%;
+    justify-content: center;
+  }
+  .art-studio-controls {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .detail-stage {
+    gap: 10px;
+  }
+  .archive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .archive-card-body {
+    padding: 10px 12px;
+  }
+  .archive-card-title {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .archive-card-tag {
+    font-size: 9.5px;
+  }
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Archive &amp; Add Jerseys — Jersey Craft</title>
+  <meta name="theme-color" content="#f2eee6" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/overlays.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/jersey-studio.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="page-work">
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">jersey craft</span><span class="brand-dot" aria-hidden="true"></span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a class="nav-link" href="index.html#highlights">Main Jerseys</a>
+        <a class="nav-link" href="index.html#art-studio">Art Sheets</a>
+        <a class="nav-link" href="viewer3d.html">3D Viewer</a>
+        <a class="nav-link" href="archive.html" aria-current="page">Archive</a>
+        <a class="nav-link" href="index.html#thank-you">Thank You</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn header-cta" data-open-add-jersey>+ Add Jersey</button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu-arch" aria-label="Open menu">
+          <span class="menu-label"><span class="menu-label-open">Menu</span><span class="menu-label-close">Close</span></span>
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="site-menu-arch" data-menu aria-hidden="true">
+    <div class="menu-inner">
+      <nav class="menu-nav" aria-label="Mobile primary">
+        <a href="index.html#highlights"><span class="menu-index">01</span>Main Jerseys</a>
+        <a href="index.html#art-studio"><span class="menu-index">02</span>Art Sheets</a>
+        <a href="archive.html"><span class="menu-index">03</span>Archive</a>
+        <a href="index.html#thank-you"><span class="menu-index">04</span>Thank You</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main" style="padding-top:calc(var(--header-h) + 42px)">
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label"><i aria-hidden="true"></i>Complete Archive</span>
+          <span class="section-aside" data-archive-count>All Designs</span>
+        </div>
+        <div class="archive-head">
+          <h1>All jerseys, variants &amp; <em>concepts.</em></h1>
+          <button type="button" class="btn-primary-sienna" data-open-add-jersey>+ Add New Jersey</button>
+        </div>
+        <div class="filter-bar" style="margin-bottom:28px;display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" class="variant-chip is-active" data-archive-filter="all">All</button>
+          <button type="button" class="variant-chip" data-archive-filter="black">Charcoal Black</button>
+          <button type="button" class="variant-chip" data-archive-filter="red">Crimson Maroon</button>
+          <button type="button" class="variant-chip" data-archive-filter="blue">Deep Navy-Teal</button>
+          <button type="button" class="variant-chip" data-archive-filter="extras">Concept Drafts</button>
+          <button type="button" class="variant-chip" data-archive-filter="custom">Added by You</button>
+        </div>
+        <div class="archive-grid" data-archive-grid></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-name">jersey craft</span><span class="brand-dot" aria-hidden="true"></span>
+          </div>
+          <p class="footer-dev-note">This website is developed by <strong>Abdullah Al Adib</strong>. Just a casual demo website made on a whim.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Explore</h3>
+          <div class="footer-links">
+            <a href="index.html#highlights">Main Jerseys</a>
+            <a href="index.html#art-studio">Art Sheets</a>
+            <a href="viewer3d.html">3D Viewer</a>
+            <a href="archive.html">Archive</a>
+            <a href="index.html#thank-you">Thank You</a>
+          </div>
+        </div>
+        <div class="footer-contact">
+          <h3 class="footer-title">Developer</h3>
+          <a href="index.html#thank-you">Abdullah Al Adib</a>
+          <div class="footer-clock"><i aria-hidden="true"></i> Demo Project · Dhaka</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Jersey Craft — Developed by Abdullah Al Adib</span>
+        <span>Demo Project · Casually crafted</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" data-add-modal aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="add-modal-title-arch">
+      <div class="modal-head">
+        <h3 id="add-modal-title-arch">Add New <em>Jersey</em></h3>
+        <button type="button" class="modal-close" data-close-add-modal aria-label="Close">×</button>
+      </div>
+      <form data-add-jersey-form>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="aj2-name">Jersey Name *</label>
+            <input class="form-input" id="aj2-name" name="name" type="text" required />
+          </div>
+          <div class="form-row">
+            <label for="aj2-color">Colour Name *</label>
+            <input class="form-input" id="aj2-color" name="colorLabel" type="text" required />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="aj2-family">Colour Category</label>
+            <select class="form-select" id="aj2-family" name="colorFamily">
+              <option value="custom">Custom / New Colour</option>
+              <option value="black">Charcoal Black</option>
+              <option value="red">Crimson Maroon</option>
+              <option value="blue">Deep Navy-Teal</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="aj2-sub">Subtitle / Edition</label>
+            <input class="form-input" id="aj2-sub" name="subtitle" type="text" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="aj2-front">Front Image *</label>
+            <input class="form-input" id="aj2-front" name="frontFile" type="file" accept="image/*" required />
+          </div>
+          <div class="form-row">
+            <label for="aj2-back">Back Image (Optional)</label>
+            <input class="form-input" id="aj2-back" name="backFile" type="file" accept="image/*" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="aj2-bcol">Body Art — Color</label>
+            <input class="form-input" id="aj2-bcol" name="bodyArtColorFile" type="file" accept="image/*" />
+          </div>
+          <div class="form-row">
+            <label for="aj2-scol">Sleeve Art — Color</label>
+            <input class="form-input" id="aj2-scol" name="sleeveArtColorFile" type="file" accept="image/*" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="aj2-desc">Notes</label>
+          <textarea class="form-textarea" id="aj2-desc" name="description" rows="2"></textarea>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:10px">
+          <button type="button" class="btn-outline-sm" data-close-add-modal>Cancel</button>
+          <button type="submit" class="btn-primary-sienna">Save Jersey to Studio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/jerseys-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>

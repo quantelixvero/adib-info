@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jersey Detail — Jersey Craft</title>
+  <meta name="theme-color" content="#11100e" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/overlays.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/jersey-studio.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="page-project">
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">jersey craft</span><span class="brand-dot" aria-hidden="true"></span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a class="nav-link" href="index.html#highlights" aria-current="page">Main Jerseys</a>
+        <a class="nav-link" href="index.html#art-studio">Art Sheets</a>
+        <a class="nav-link" href="viewer3d.html">3D Viewer</a>
+        <a class="nav-link" href="archive.html">Archive</a>
+        <a class="nav-link" href="index.html#thank-you">Thank You</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn header-cta" href="index.html#highlights">← Back to Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" data-jersey-detail>
+    <section class="detail-hero">
+      <div class="container">
+        <div class="detail-layout">
+          <div class="detail-stage">
+            <figure class="detail-frame">
+              <img data-detail-front src="" alt="Jersey Front View" />
+              <span class="detail-frame-tag">Front · Click to Zoom</span>
+            </figure>
+            <figure class="detail-frame">
+              <img data-detail-back src="" alt="Jersey Back View" />
+              <span class="detail-frame-tag">Back · Click to Zoom</span>
+            </figure>
+          </div>
+
+          <div class="detail-panel">
+            <span class="section-label" style="color:var(--cream-muted)"><i aria-hidden="true"></i>Colourway — <span data-detail-color></span></span>
+            <h1 data-detail-title>Charcoal Black</h1>
+            <p style="color:var(--accent-bright);font-size:14px;margin:0 0 12px" data-detail-sub></p>
+            <p class="detail-desc" data-detail-desc></p>
+
+            <div class="swatch-row" data-detail-swatches style="margin-top:20px"></div>
+
+            <div class="detail-variants-box">
+              <span class="detail-variants-label">Select Variant (Same Base Design)</span>
+              <div class="detail-variant-list" data-detail-variants></div>
+            </div>
+
+            <div class="jersey-card-actions" style="margin-top:26px">
+              <button type="button" class="btn-thank" data-detail-thank data-thank-id="">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                Thank You (<span data-thank-count>0</span>)
+              </button>
+              <a class="btn-dark-pill" data-detail-3d href="viewer3d.html" hidden>Open 360° 3D Viewer →</a>
+              <button type="button" class="btn-dark-pill" data-detail-delete hidden style="border-color:#e16b45;color:#e16b45">Delete Custom Jersey</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screening section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label"><i aria-hidden="true"></i>Pattern &amp; Print Sheets</span>
+          <span class="section-aside">Body &amp; Sleeve Artwork</span>
+        </div>
+        <div class="art-studio-controls">
+          <h2 style="font-family:var(--font-serif);font-size:clamp(34px,4vw,52px);font-weight:400;margin:0;color:var(--cream)">Production <em>artworks.</em></h2>
+          <div class="art-toggles">
+            <button type="button" class="art-tab is-active" data-detail-art-mode="color">Color</button>
+            <button type="button" class="art-tab" data-detail-art-mode="bw">B&amp;W Vector</button>
+            <button type="button" class="art-tab is-active" data-detail-art-scale="small">Dense (3×3)</button>
+            <button type="button" class="art-tab" data-detail-art-scale="large">Large Scale</button>
+          </div>
+        </div>
+        <div class="art-grid" data-detail-art-grid></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-name">jersey craft</span><span class="brand-dot" aria-hidden="true"></span>
+          </div>
+          <p class="footer-dev-note">This website is developed by <strong>Abdullah Al Adib</strong>. Just a casual demo website made on a whim.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Explore</h3>
+          <div class="footer-links">
+            <a href="index.html#highlights">Main Jerseys</a>
+            <a href="index.html#art-studio">Art Sheets</a>
+            <a href="viewer3d.html">3D Viewer</a>
+            <a href="archive.html">Archive</a>
+            <a href="index.html#thank-you">Thank You</a>
+          </div>
+        </div>
+        <div class="footer-contact">
+          <h3 class="footer-title">Developer</h3>
+          <a href="index.html#thank-you">Abdullah Al Adib</a>
+          <div class="footer-clock"><i aria-hidden="true"></i> Demo Project · Dhaka</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Jersey Craft — Developed by Abdullah Al Adib</span>
+        <span>Demo Project · Casually crafted</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/jerseys-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>
