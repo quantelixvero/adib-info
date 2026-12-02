@@ -47,7 +47,7 @@
         <div class="studio-lightbox-bar">
           <span data-lb-caption></span>
           <a class="btn-dark-pill" data-lb-download download>Download</a>
-          <button type="button" class="btn-dark-pill" data-lb-close>Close (Esc)</button>
+          <button type="button" class="btn-dark-pill" data-lb-close>Close</button>
         </div>
       `;
       document.body.appendChild(lightboxEl);
