@@ -298,23 +298,43 @@
     function render() {
       const jersey = DATA.mainJerseys.find((j) => j.id === activeJerseyId) || DATA.mainJerseys[0];
       const bArt = jersey.bodyArt;
-      const bodySrc =
-        mode === "color"
-          ? scale === "large" && bArt.colorLarge
-            ? bArt.colorLarge
-            : bArt.color
-          : scale === "large" && bArt.bwLarge
-          ? bArt.bwLarge
-          : bArt.bw;
-
       const modeLabel = mode === "color" ? "Full Color Print Sheet" : "B&W Vector-Ready Sheet";
-      const cards = [
-        {
+      const cards = [];
+
+      // Collect per-variant body color artworks if distinct variants define their own color finishes
+      const seenBodySrcs = new Set();
+      if (mode === "color") {
+        jersey.variants.forEach((v) => {
+          const vBodySrc =
+            scale === "large"
+              ? v.bodyArtColorLarge || v.bodyArtColor
+              : v.bodyArtColor;
+          if (vBodySrc && !seenBodySrcs.has(vBodySrc)) {
+            seenBodySrcs.add(vBodySrc);
+            cards.push({
+              title: `${jersey.variants.length > 1 ? v.name.split(" — ")[0] + ": " : "Body Artwork — "}${v.bodyArtTitle || bArt.title}`,
+              meta: `${modeLabel} · ${v.bodyArtDim || bArt.dimensions}`,
+              src: vBodySrc
+            });
+          }
+        });
+      }
+
+      if (!cards.length && bArt) {
+        const bodySrc =
+          mode === "color"
+            ? scale === "large" && bArt.colorLarge
+              ? bArt.colorLarge
+              : bArt.color
+            : scale === "large" && bArt.bwLarge
+            ? bArt.bwLarge
+            : bArt.bw;
+        cards.push({
           title: `Body Artwork — ${bArt.title}`,
           meta: `${modeLabel} · ${bArt.dimensions}`,
           src: bodySrc
-        }
-      ];
+        });
+      }
 
       // Show ALL unique connected sleeve variant artworks for the selected jersey
       const seenSleeveSrcs = new Set();
@@ -717,19 +737,24 @@
 
       if (artGrid) {
         const cards = [];
-        if (jersey.bodyArt) {
+        if (jersey.bodyArt || v.bodyArtColor) {
           const bSrc =
             artMode === "color"
-              ? artScale === "large" && jersey.bodyArt.colorLarge
-                ? jersey.bodyArt.colorLarge
-                : jersey.bodyArt.color
-              : artScale === "large" && jersey.bodyArt.bwLarge
-              ? jersey.bodyArt.bwLarge
-              : jersey.bodyArt.bw;
+              ? artScale === "large"
+                ? v.bodyArtColorLarge || jersey.bodyArt?.colorLarge || v.bodyArtColor || jersey.bodyArt?.color
+                : v.bodyArtColor || jersey.bodyArt?.color
+              : artScale === "large"
+              ? v.bodyArtBwLarge || jersey.bodyArt?.bwLarge || v.bodyArtBw || jersey.bodyArt?.bw
+              : v.bodyArtBw || jersey.bodyArt?.bw;
           if (bSrc) {
+            const bTitle =
+              artMode === "color" && v.bodyArtTitle
+                ? v.bodyArtTitle
+                : jersey.bodyArt?.title || v.name;
+            const bDim = v.bodyArtDim || jersey.bodyArt?.dimensions || "Print Sheet";
             cards.push({
-              title: `Body Artwork — ${jersey.bodyArt.title}`,
-              meta: `${artMode === "color" ? "Color" : "B&W Vector"} · ${jersey.bodyArt.dimensions}`,
+              title: `Body Artwork — ${bTitle}`,
+              meta: `${artMode === "color" ? "Color" : "B&W Vector"} · ${bDim}`,
               src: bSrc
             });
           }
