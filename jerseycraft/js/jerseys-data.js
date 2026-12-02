@@ -85,21 +85,21 @@ window.JERSEY_STUDIO_DATA = {
       index: "02",
       name: "Crimson Maroon & Warm Cream",
       shortTitle: "Crimson Maroon",
-      subtitle: "Architectural Cross-Brush & Topographic Sleeves",
+      subtitle: "Architectural Cross-Brush & Topographic Sleeves — 2 Finish Variants",
       colorFamily: "red",
       colorLabel: "Crimson Maroon & Warm Cream",
       edition: "Dhaka College",
       hall: "Demo Edition",
       description:
-        "Rich crimson-maroon and deep burgundy geometric crisscross torso paired with warm cream topographic contour-line sleeves, striped collar, and crisp cream cuffs.",
+        "Rich crimson-maroon and deep burgundy geometric crisscross torso paired with warm cream topographic contour-line sleeves, striped collar, and crisp cream cuffs — available in Bright 4K+ V2 and Classic Soft Matte finishes.",
       swatches: [
         { name: "Deep Burgundy", hex: "#210508" },
         { name: "Crimson Maroon", hex: "#75121B" },
         { name: "Warm Cream", hex: "#EBE7D3" },
         { name: "Contour Taupe", hex: "#989786" }
       ],
-      front: "assets/jerseys/red/red_jersey_front.png",
-      back: "assets/jerseys/red/red_jersey_back.png",
+      front: "assets/jerseys/red/red_jersey_front_v2.png",
+      back: "assets/jerseys/red/red_jersey_back_v2.png",
       bodyArt: {
         color: "assets/jerseys/red/body_art_color.png",
         bw: "assets/jerseys/red/body_art_bw.png",
@@ -110,9 +110,22 @@ window.JERSEY_STUDIO_DATA = {
       },
       variants: [
         {
-          id: "red-topo",
-          name: "Edition 01 — Topographic Cream",
-          sub: "Fine contour-line cream sleeves & maroon collar",
+          id: "red-bright",
+          name: "Variant 01 — Bright Crimson (4K+ V2)",
+          sub: "Brighter vibrant crimson body, deep-black brush lines & 4K+ detail",
+          front: "assets/jerseys/red/red_jersey_front_v2.png",
+          back: "assets/jerseys/red/red_jersey_back_v2.png",
+          sleeveArtColor: "assets/jerseys/red/sleeve_art_color.png",
+          sleeveArtBw: "assets/jerseys/red/sleeve_art_bw.png",
+          sleeveArtColorLarge: "assets/jerseys/red/sleeve_art_color_large.png",
+          sleeveArtBwLarge: "assets/jerseys/red/sleeve_art_bw_large.png",
+          sleeveTitle: "Topographic Contour Cream",
+          sleeveDim: "4096×4096 Print Sheet"
+        },
+        {
+          id: "red-matte",
+          name: "Variant 02 — Soft Matte Maroon (Low-Bright)",
+          sub: "Subdued, less-bright original maroon finish with topographic cream sleeves",
           front: "assets/jerseys/red/red_jersey_front.png",
           back: "assets/jerseys/red/red_jersey_back.png",
           sleeveArtColor: "assets/jerseys/red/sleeve_art_color.png",

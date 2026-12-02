@@ -316,7 +316,8 @@
         }
       ];
 
-      // Show ALL connected sleeve variant artworks for the selected jersey
+      // Show ALL unique connected sleeve variant artworks for the selected jersey
+      const seenSleeveSrcs = new Set();
       jersey.variants.forEach((v) => {
         const sleeveSrc =
           mode === "color"
@@ -326,9 +327,13 @@
             : scale === "large" && v.sleeveArtBwLarge
             ? v.sleeveArtBwLarge
             : v.sleeveArtBw;
-        if (sleeveSrc) {
+        if (sleeveSrc && !seenSleeveSrcs.has(sleeveSrc)) {
+          seenSleeveSrcs.add(sleeveSrc);
+          const hasDistinctSleeves =
+            jersey.variants.length > 1 &&
+            new Set(jersey.variants.map((item) => item.sleeveArtColor).filter(Boolean)).size > 1;
           cards.push({
-            title: `${jersey.variants.length > 1 ? v.name.split(" — ")[0] + ": " : "Sleeve Artwork — "}${v.sleeveTitle}`,
+            title: `${hasDistinctSleeves ? v.name.split(" — ")[0] + ": " : "Sleeve Artwork — "}${v.sleeveTitle}`,
             meta: `${modeLabel} · ${v.sleeveDim}`,
             src: sleeveSrc
           });
