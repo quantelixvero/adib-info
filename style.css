@@ -135,24 +135,19 @@
     box-sizing: border-box;  /* বক্স সাইজিং বর্ডার-বক্স করা (প্যাডিং ও বর্ডার সাইজের মধ্যে গণনা হবে) */
 }
 
-/* HTML এলিমেন্টের জন্য স্ক্রল বিহেভিয়ার ও স্ক্রলবার কাস্টমাইজেশন */
+/* HTML এলিমেন্টের জন্য স্ক্রল বিহেভিয়ার ও স্ক্রলবার লুকানো */
 html {
     scroll-behavior: smooth;          /* স্মুথ স্ক্রল */
-    scrollbar-width: thin;             /* ফায়ারফক্সে পাতলা স্ক্রলবার */
-    scrollbar-color: var(--accent) transparent;  /* ফায়ারফক্সে স্ক্রলবারের রঙ */
+    scrollbar-width: none;             /* ফায়ারফক্সে স্ক্রলবার লুকানো */
+    -ms-overflow-style: none;          /* Edge/IE-তে স্ক্রলবার লুকানো */
     overflow-x: hidden;               /* অনুভূমিক স্ক্রল না হওয়া */
 }
 
-/* ওয়েবকিট ব্রাউজারে (ক্রোম, এজ, সাফারি) স্ক্রলবার কাস্টমাইজেশন */
+/* ওয়েবকিট ব্রাউজারে (ক্রোম, এজ, সাফারি) ডান পাশের স্ক্রলবার লুকানো */
 ::-webkit-scrollbar {
-    width: 6px;
-}
-::-webkit-scrollbar-track {
-    background: transparent;
-}
-::-webkit-scrollbar-thumb {
-    background: var(--accent);
-    border-radius: 10px;
+    display: none;
+    width: 0;
+    height: 0;
 }
 
 /* বডি: পুরো পেজের ব্যাকগ্রাউন্ড, টেক্সট রঙ, ফন্ট ও ট্রানজিশন */
@@ -902,7 +897,7 @@ body:hover .cursor-glow {
 }
 .project-title {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
     font-size: 1.1rem;
     font-weight: 600;
@@ -913,6 +908,8 @@ body:hover .cursor-glow {
 .project-title svg {
     width: 18px;
     height: 18px;
+    flex-shrink: 0;
+    margin-top: 6px;
     stroke: var(--accent2);
     fill: none;
     stroke-width: 2;
@@ -1027,7 +1024,7 @@ body:hover .cursor-glow {
 
 /* ============================================================
    ২৩. ফুটার (Site Footer)
-   ফুল-উইডথ কাঠামো: গ্লোয়িং টপ লাইন, ব্র্যান্ড ও ৩টি লিংক কলাম।
+   ফুল-উইডথ কাঠামো: গ্লোয়িং টপ লাইন ও ৩টি লিংক কলাম।
    ============================================================ */
 .site-footer {
     position: relative;
@@ -1083,16 +1080,10 @@ body:hover .cursor-glow {
     line-height: 1.68;
     max-width: 38ch;
 }
-.footer-desc strong {
-    color: var(--text);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-color: rgba(162, 155, 254, 0.45);
-}
 .footer-cols {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
+    gap: 32px;
 }
 .footer-col h5 {
     font-size: 0.94rem;
@@ -1233,14 +1224,6 @@ body:hover .cursor-glow {
    ২৬. রেস্পন্সিভ ডিজাইন (Responsive Design)
    মোবাইল ও ট্যাবলেট ডিভাইসের জন্য স্টাইল ওভাররাইড।
    ============================================================ */
-
-/* ----- ৯০০px-এর নিচে (ট্যাবলেট) ----- */
-@media (max-width: 900px) {
-    .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 28px;
-    }
-}
 
 /* ----- ৭৬৮px-এর নিচে (ট্যাবলেট ও বড় মোবাইল) ----- */
 @media (max-width: 768px) {
@@ -1405,7 +1388,7 @@ body:hover .cursor-glow {
         min-width: 0;
         transform: none;
     }
-    /* মোবাইলে ফুটার ছোট ও কম্প্যাক্ট */
+    /* মোবাইলে ফুটার ছোট ও কম্প্যাক্ট (ব্র্যান্ড লুকানো, শুধু ৩ কলাম) */
     .site-footer {
         margin-top: 34px;
     }
@@ -1414,23 +1397,10 @@ body:hover .cursor-glow {
     }
     .footer-grid {
         grid-template-columns: 1fr;
-        gap: 14px;
+        gap: 0;
     }
-    .footer-brand-head {
-        margin-bottom: 6px;
-        gap: 8px;
-    }
-    .footer-avatar {
-        width: 24px;
-        height: 24px;
-    }
-    .footer-brand-name {
-        font-size: 0.9rem;
-    }
-    .footer-desc {
-        font-size: 0.74rem;
-        line-height: 1.45;
-        max-width: 100%;
+    .footer-brand {
+        display: none;
     }
     .footer-cols {
         grid-template-columns: repeat(3, minmax(0, 1fr));
